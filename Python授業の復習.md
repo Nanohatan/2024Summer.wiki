@@ -1,1 +1,2 @@
-Welcome to the 2024Summer wiki!
+# 基本方針
+nal先生の授業資料を参考に...
