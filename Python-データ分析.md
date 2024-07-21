@@ -9,12 +9,12 @@
 - [沖縄県]()
 等がある！
 
-## CSVデータを読み込んでみよう
+## CSVデータを読み込んでみよう！
 
 CSVデータとは？
 データひとつひつつが『，』で区切られたテキストデータ．なので，どこからどこまでが一つのデータなのか人間にわかりやすく，プログラムにも教えやすい！
 
-### Pythonでcsvファイルを読んでみよう！
+### Pythonでcsvファイルを読んでみよう
 参考：[なる先生の授業](https://ie.u-ryukyu.ac.jp/~tnal/2024/prog1/static/fileio.html)
 
 どういうコード，操作をしたらCSVファイルを読み込めるだろうか？必要な仮定を順番に考えてみよう！
@@ -33,6 +33,20 @@ CSVデータとは？
 
 参考：[pandasでcsvファイルを読む](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html#pandas-read-csv)
 
+
+## pandasでデータをみよう
+
+describe
+
+max,min
+
+numpyの結果を比較？確認？
+
+## データを可視化しよう
+
+matplotlib，データをグラフ化するライブラリー
+
+pandasと組み合わせて使える．
 
 
 
