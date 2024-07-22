@@ -1,14 +1,14 @@
-# 1. 画像とは
+# 画像とは
 画像とは，視覚情報をデジタルデータ（数値）として表現したものである．
 
 コンピュータ上における画像はピクセルと呼ばれる小さな点の集まりとして保存され，それぞれのピクセルは色や明るさの情報を持っている．
 
-# 2. 画像の種類
+# 画像の種類
 画像は，大きく分けてビットマップ画像（ラスタ画像）とベクター画像の2種類に分類される．
 ビットマップ画像はピクセル単位で情報を持ち，JPEGやPNGが一般的である．また，ベクター画像は数式を使って画像を表現し，解像度に依存せずに拡大縮小できる．代表的な形式はSVGやEPSである．
 
-# 3. 画像処理とは
-画像処理（Image processing）とは，画像を入力とし，それに対して何らかの処理を施すことである[1]．
+# 画像処理とは
+画像処理（Image processing）とは，画像を入力とし，それに対して何らかの処理を施すことである [1]．
 
 画像処理は，画像の明るさやコントラストを変えるといった**画像自身に処理を施すこと**，もしくは画像に何か**処理を施した後に情報を取り出すこと**の2つに分けられる．特に，後者は**画像解析**と呼ぶ．
 
@@ -24,50 +24,81 @@
 python3 -m pip install --upgrade pip
 python3 -m pip install --upgrade Pillow
 ```
-画像処理を実行するpythonファイル`image_processing.py`を作成し，画像ファイルの読み込み描画する．このとき，ダウンロードした画像と実行するpythonファイルは同じフォルダに入れる．
+## 画像ファイルの入力・出力・保存
+
+画像処理を実行するpythonファイル`image_processing.py`を作成する．
+
+pythonファイルを作成したら，ダウンロードした画像ファイル`teddy_bear.png`を読み込んで描画するコードを書く．
+
+！このとき，ダウンロードした画像と実行するpythonファイルは同じフォルダに入れる．
 ```
 from PIL import Image
 
 img = Image.open("./teddy_bear.png")
-print(img.format, img.size, img.mode) # PNG (1024, 1024) RGBA
-
 img.show()
 ```
-
-画像の範囲`box`を指定してクロップする．
+読み込んだ画像を名前を変更して出力，保存する．
 
 ```
-img = Image.open("./python/image_processing/teddy_bear.png")
+img.save("./bear.png", "png")
+```
+## 画像の情報
+
+読み込んだ画像の情報を確認する．
+`format`は画像の形式，`size`は画像サイズ，`mode`は画像のチャンネルを表している．
+
+今回使用している画像は1024x1024のpngファイルなので正しいか確認する．
+```
+print(img.format, img.size, img.mode) # PNG (1024, 1024) RGBA
+```
+pngファイルでは**R**ed, **G**reen, **B**lueの3チャンネルに加え，透過度を示す**A**lphaチャンネルが存在する．
+
+そのため，`mode`では`RGBA`として表示される．その他，グレースケール画像ではLuminanceの`L`，カラー画像では`RGB`や`CMYK`が使用される．
+
+※カラー画像にはRGBとCMYKの2種類があり，一般的にコンピュータ上の色表現にはRGB，実際の印刷物の色表現にはCMYKを使用する．[詳しく知りたい方はこちら（外部リンク）](https://www.vistaprint.com/hub/correct-file-formats-rgb-and-cmyk)．
+
+## 画像の切り抜き（クロップ）
+
+画像の範囲`box`を指定してクロップする．右側のような画像が出力されたら正解．
+
+![](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/crop.png)
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped.png" width="300">
+
+```
+img = Image.open("./bear.png")
 
 box = (100, 200, 500, 400) # (left, upper, right, lower)
 region = img.crop(box)
 
 region.show()
 ```
+### ？ boxの指定範囲を変えてクマのぬいぐるみだけの画像を出力してみよう
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/teddy_bear.png" width="300">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">
 
-## 3.1 画像の色変化
+## 画像の色変化
 画像の色変化は画像内のピクセルの色を変更する処理である．
 色調補正（明るさやコントラストの調整），カラー変換（モノクロ化やセピア調など），色空間変換（RGBからHSVへの変換など）がある．
-## 3.2 画像の2値化
+## 画像の2値化
 画像を白と黒の2色だけで表現する処理のことを2値化と呼ぶ．
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
-## 3.3 画像の回転・拡大・縮小
+## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
-# 4. 画像処理アプリの作成
+# 画像処理アプリの作成
 ボタンを押すだけで3章で実装した各処理を実行できるような画像処理アプリを作成する．
 (Load, save, binarize, rotate, scale, color change(slide))
 
-## 4.1 GUIとは
+## GUIとは
 GUI（グラフィカルユーザーインターフェース）は，視覚的な要素を使ってユーザーとコンピュータの間で操作を行うインターフェースである．
 ボタンやスライダーなどを使って直感的に操作できる．
-## 4.2 画像の選択
+## 画像の選択
 ユーザーが画像ファイルを選択しアプリに読み込むことで画像処理を開始できる．
-## 4.3 ボタンの作成
+## ボタンの作成
 特定の処理を実行するためのボタンを作成する．
 「色変化」「2値化」「回転」のボタンを配置する．
-## 4.4 画像処理
+## 画像処理
 
-## 4.5 画像の保存
+## 画像の保存
 処理が完了した画像を保存する機能を追加する．
 ユーザーが処理後の画像を保存できるように，保存ダイアログを使用してファイル形式や保存先を指定する．
 
