@@ -11,7 +11,9 @@
 
 画像処理は，画像の明るさやコントラストを変えるといった**画像自身に処理を施すこと**，もしくは画像に何か**処理を施した後に情報を取り出すこと**の2つに分けられる．特に，後者は**画像解析**と呼ばれることが多い．
 
-今回は前者の画像自身に処理を施した画像処理について学んでいく．
+今回は前者の画像自身に処理を施した画像処理について学んでいく．使用する画像は[このページからダウンロード](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/teddy_bear.png)する．
+![](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/coordinate_system.png)
+
 
 ## 3.1 画像の色変化
 画像の色変化は画像内のピクセルの色を変更する処理である．
