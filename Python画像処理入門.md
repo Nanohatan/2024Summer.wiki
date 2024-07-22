@@ -19,6 +19,31 @@
 
 ![](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/coordinate_system.png)
 
+[Python Image Liblary (PIL, Pillow)](https://pillow.readthedocs.io/en/stable/) を使用して画像処理を行う．pipを使用してインストールする．
+```
+python3 -m pip install --upgrade pip
+python3 -m pip install --upgrade Pillow
+```
+画像処理を実行するpythonファイル`image_processing.py`を作成し，画像ファイルの読み込み描画する．このとき，ダウンロードした画像と実行するpythonファイルは同じフォルダに入れる．
+```
+from PIL import Image
+
+img = Image.open("./teddy_bear.png")
+print(img.format, img.size, img.mode) # PNG (1024, 1024) RGBA
+
+img.show()
+```
+
+画像の範囲`box`を指定してクロップする．
+
+```
+img = Image.open("./python/image_processing/teddy_bear.png")
+
+box = (100, 200, 500, 400) # (left, upper, right, lower)
+region = img.crop(box)
+
+region.show()
+```
 
 ## 3.1 画像の色変化
 画像の色変化は画像内のピクセルの色を変更する処理である．
