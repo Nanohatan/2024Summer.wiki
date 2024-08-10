@@ -3,7 +3,7 @@
 
 コンピュータ上における画像はピクセルと呼ばれる小さな点の集まりとして保存され，それぞれのピクセルは色や明るさの情報を持っている．
 
-# 画像の種類
+# 画像ファイルの形式
 画像は，大きく分けてビットマップ画像（ラスタ画像）とベクター画像の2種類に分類される．
 
 ビットマップ画像はピクセル単位で情報を持ち，JPEGやPNGが一般的である．また，ベクター画像は数式を使って画像を表現し，解像度に依存せずに拡大縮小できる．
@@ -92,6 +92,8 @@ Pillowでは`ImageEnhance`と呼ばれるモジュールを使用して色変化
 
 各色変化操作に対する`ImageEnhance`オブジェクトを生成した後，`enhance`関数を使用して実行する．
 
+`ImageEnhance`の`Color`オブジェクトを作成して鮮やかさを調整したい場合は次のように行う．
+
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/enhance_bear.png" width="250">
 
@@ -100,12 +102,12 @@ from PIL import Image, ImageEnhance
 
 img = Image.open("./cropped_bear.png")
 
-# 鮮やかさの調整
+# 鮮やかさの調整, Colorオブジェクトを生成
 enhance_img = ImageEnhance.Color(img)  
 enhance_img = enhance_img.enhance(0.2)
 
-# ファイルの保存
-enhance_img.save("./enhance_bear.png", "png")
+# 調整した画像を確認
+enhance_img.show()
 ```
 
 ### ？ クマぬいぐるみ画像を色々調整してみよう
@@ -121,24 +123,40 @@ from PIL import Image, ImageEnhance
 
 img = Image.open("./python/image_processing/cropped_bear.png")
 
-# enhancerオブジェクト生成
+# シャープネスの調整, Sharpnessオブジェクトを生成
 sharp_img = ImageEnhance.Sharpness(img)  
 sharp_img = sharp_img.enhance(5.0)
-sharp_img.save("./sharp_bear.png", "png")
+
+sharp_img.show()
 ```
 
 
 ## 画像の2値化
 画像を白と黒の2色だけで表現する処理のことを2値化と呼ぶ．
+
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
+
+```
+
+```
+
 ## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
 
-```
-img = Image.open("./teddy_bear.png")
+Pillowにおける画像は`rotate`もしくは`transpose`関数を使用することで回転可能である．詳細はこちら（[rotate](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)，[transpose -1](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)，[transpose -2](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)）．
 
-rotated_img = img.rotate(90)
-# rotated_img = img.transpose(Image.Transpose.ROTATE_90)
+！使用する関数によって角度の指定方法が異なるので注意（度数法° or 弧度法rad）
+
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotate_system.png" width="300">
+
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotated_bear.png" width="300">
+
+```
+img = Image.open(".cropped_bear.png")
+
+rotated_img = img.transpose(Image.Transpose.ROTATE_90)
+# rotated_img = img.rotate(90)
 
 rotated_img.show()
 ```
