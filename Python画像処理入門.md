@@ -5,7 +5,10 @@
 
 # 画像の種類
 画像は，大きく分けてビットマップ画像（ラスタ画像）とベクター画像の2種類に分類される．
-ビットマップ画像はピクセル単位で情報を持ち，JPEGやPNGが一般的である．また，ベクター画像は数式を使って画像を表現し，解像度に依存せずに拡大縮小できる．代表的な形式はSVGやEPSである．
+
+ビットマップ画像はピクセル単位で情報を持ち，JPEGやPNGが一般的である．また，ベクター画像は数式を使って画像を表現し，解像度に依存せずに拡大縮小できる．
+
+代表的な形式はSVGやEPSである．
 
 # 画像処理とは
 画像処理（Image processing）とは，画像を入力とし，それに対して何らかの処理を施すことである [1]．
@@ -15,6 +18,7 @@
 今回は前者の画像自身に処理を施した画像処理について学ぶ．使用する画像は[このページからダウンロード](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/teddy_bear.png)する（画像サイズ1024x1024, Dall-E3で作成）．
 
 画像に対して処理を施す場合，画像ピクセル毎に処理を実行しなければならない．ピクセルは各行と列の番号を指定することで選択することが出来る．
+
 画像に対する計算処理は (a)2次元座標系で，画像のピクセル選択は (b)画像座標系で指定しなければならないので注意が必要である．
 
 ![](https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/coordinate_system.png)
@@ -79,14 +83,41 @@ region.show()
 ## 画像の色変化
 画像の色変化は画像内のピクセルの色を変更する処理である．
 色調補正（明るさやコントラストの調整），カラー変換（モノクロ化やセピア調など），色空間変換（RGBからHSVへの変換など）がある．
+
+Pillowでは`ImageEnhance`と呼ばれるモジュールを使用して色変化操作をする．
+```
+from PIL import ImageEnhance
+
+# 鮮やかさの調整
+enhance_img = ImageEnhance.Color(img)  
+enhance_img = enhance_img.enhance(0.5)
+
+# ファイルの保存
+enhance_img.save("./bear.png", "png")
+```
+
+### ？ クマぬいぐるみ画像を色々調整してみよう
+1. 鮮やかさの調整（Color）
+2. コントラストの調整（Contrast）
+3. 明るさの調整（Brightness）
+4. シャープネスの調整（Sharpness）
+
 ## 画像の2値化
 画像を白と黒の2色だけで表現する処理のことを2値化と呼ぶ．
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
 ## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
+```
+img = Image.open("./python/image_processing/teddy_bear.png")
+
+rotated_img = img.rotate(90)
+# rotated_img = img.transpose(Image.Transpose.ROTATE_90)
+
+rotated_img.show()
+```
+
 # 画像処理アプリの作成
 ボタンを押すだけで3章で実装した各処理を実行できるような画像処理アプリを作成する．
-(Load, save, binarize, rotate, scale, color change(slide))
 
 ## GUIとは
 GUI（グラフィカルユーザーインターフェース）は，視覚的な要素を使ってユーザーとコンピュータの間で操作を行うインターフェースである．
