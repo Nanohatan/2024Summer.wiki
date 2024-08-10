@@ -90,9 +90,10 @@ Pillowでは`ImageEnhance`と呼ばれるモジュールを使用して色変化
 `ImageEnhance`の`enhance`関数では，画像の鮮やかさ調整ができる（色を強調する）．
 `ImageEnhance`モジュールの詳細な説明は[こちら](https://pillow.readthedocs.io/en/stable/reference/ImageEnhance.html)．
 
-`enhance`関数は仕様は次の通りである．
-> enhance(factor)
-> Factor 1.0 always returns a copy of the original image, lower factors mean less color (brightness, contrast, etc), and higher values more. There are no restrictions on this value.
+各色変化操作に対する`ImageEnhance`オブジェクトを生成した後，`enhance`関数を使用して実行する．
+
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/enhance_bear.png" width="250">
 
 ```
 from PIL import Image, ImageEnhance
@@ -111,6 +112,10 @@ enhance_img.save("./enhance_bear.png", "png")
 1. コントラストの調整（Contrast）
 2. 明るさの調整（Brightness）
 3. シャープネスの調整（Sharpness）
+
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/sharp_bear.png" width="250">
+
 ```
 from PIL import Image, ImageEnhance
 
@@ -128,6 +133,7 @@ sharp_img.save("./sharp_bear.png", "png")
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
 ## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
+
 ```
 img = Image.open("./teddy_bear.png")
 
