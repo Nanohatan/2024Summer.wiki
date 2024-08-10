@@ -147,7 +147,8 @@ Pillowにおける画像は`rotate`もしくは`transpose`関数を使用する�
 
 ！使用する関数によって角度の指定方法が異なるので注意（度数法° or 弧度法rad）
 
-<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotate_system.png" width="300">
+`rotate`関数では画像の左上を中心とし，指定した角度だけ回転させている．
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotate_system.png" width="400">
 
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotated_bear.png" width="300">
