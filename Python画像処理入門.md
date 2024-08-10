@@ -77,6 +77,8 @@ region = img.crop(box)
 region.show()
 ```
 ### ？ boxの指定範囲を変えてクマのぬいぐるみだけの画像を出力してみよう
+クロップした画像のファイル名は`cropped_bear`にする．
+
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/teddy_bear.png" width="300">　ー＞　
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">
 
@@ -85,22 +87,41 @@ region.show()
 色調補正（明るさやコントラストの調整），カラー変換（モノクロ化やセピア調など），色空間変換（RGBからHSVへの変換など）がある．
 
 Pillowでは`ImageEnhance`と呼ばれるモジュールを使用して色変化操作をする．
+`ImageEnhance`の`enhance`関数では，画像の鮮やかさ調整ができる（色を強調する）．
+`ImageEnhance`モジュールの詳細な説明は[こちら](https://pillow.readthedocs.io/en/stable/reference/ImageEnhance.html)．
+
+`enhance`関数は仕様は次の通りである．
+> enhance(factor)
+> Factor 1.0 always returns a copy of the original image, lower factors mean less color (brightness, contrast, etc), and higher values more. There are no restrictions on this value.
+
 ```
-from PIL import ImageEnhance
+from PIL import Image, ImageEnhance
+
+img = Image.open("./cropped_bear.png")
 
 # 鮮やかさの調整
 enhance_img = ImageEnhance.Color(img)  
-enhance_img = enhance_img.enhance(0.5)
+enhance_img = enhance_img.enhance(0.2)
 
 # ファイルの保存
-enhance_img.save("./bear.png", "png")
+enhance_img.save("./enhance_bear.png", "png")
 ```
 
 ### ？ クマぬいぐるみ画像を色々調整してみよう
-1. 鮮やかさの調整（Color）
-2. コントラストの調整（Contrast）
-3. 明るさの調整（Brightness）
-4. シャープネスの調整（Sharpness）
+1. コントラストの調整（Contrast）
+2. 明るさの調整（Brightness）
+3. シャープネスの調整（Sharpness）
+```
+from PIL import Image, ImageEnhance
+
+img = Image.open("./python/image_processing/cropped_bear.png")
+
+# enhancerオブジェクト生成
+sharp_img = ImageEnhance.Sharpness(img)  
+sharp_img = sharp_img.enhance(5.0)
+sharp_img.save("./sharp_bear.png", "png")
+```
+
 
 ## 画像の2値化
 画像を白と黒の2色だけで表現する処理のことを2値化と呼ぶ．
@@ -108,7 +129,7 @@ enhance_img.save("./bear.png", "png")
 ## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
 ```
-img = Image.open("./python/image_processing/teddy_bear.png")
+img = Image.open("./teddy_bear.png")
 
 rotated_img = img.rotate(90)
 # rotated_img = img.transpose(Image.Transpose.ROTATE_90)
