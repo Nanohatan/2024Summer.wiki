@@ -154,7 +154,7 @@ Pillowにおける画像は`rotate`もしくは`transpose`関数を使用する�
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotated_bear.png" width="300">
 
 ```
-img = Image.open(".cropped_bear.png")
+img = Image.open("./cropped_bear.png")
 
 rotated_img = img.transpose(Image.Transpose.ROTATE_90)
 # rotated_img = img.rotate(90)
