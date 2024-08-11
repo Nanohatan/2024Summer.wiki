@@ -34,7 +34,7 @@ python3 -m pip install --upgrade Pillow
 
 pythonファイルを作成したら，ダウンロードした画像ファイル`teddy_bear.png`を読み込んで描画するコードを書く．
 
-！このとき，ダウンロードした画像と実行するpythonファイルは同じフォルダに入れる．
+_！このとき，ダウンロードした画像と実行するpythonファイルは同じフォルダに入れる．_
 ```
 from PIL import Image
 
@@ -136,7 +136,7 @@ sharp_img.show()
 
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
 
-！2値化を行うときはカラー画像ではなく，グレースケール画像を使用する．
+_！2値化を行うときはカラー画像ではなく，グレースケール画像を使用する．_
 
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/gray_bear.png" width="250">　ー＞　
@@ -164,7 +164,7 @@ binary_img.show()
 
 Pillowにおける画像は`rotate`もしくは`transpose`関数を使用することで回転可能である．詳細はこちら（[rotate](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)，[transpose -1](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)，[transpose -2](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.rotate)）．
 
-！使用する関数によって角度の指定方法が異なるので注意（度数法° or 弧度法rad）
+_！使用する関数によって角度の指定方法が異なるので注意（度数法° or 弧度法rad）_
 
 `rotate`関数では画像の左上を中心とし，指定した角度だけ回転させている．
 
@@ -187,11 +187,21 @@ rotated_img.show()
 ***
 
 # 画像処理アプリの作成
-ボタンを押すだけで3章で実装した各処理を実行できるような画像処理アプリを作成する．
+PythonのGUIツール`Tkinter`を使用して，3章で実装した各処理を実行できるような画像処理アプリ（GUI）を作成する．
 
-## GUIとは
-GUI（グラフィカルユーザーインターフェース）は，視覚的な要素を使ってユーザーとコンピュータの間で操作を行うインターフェースである．
-ボタンやスライダーなどを使って直感的に操作できる．
+GUI（Graphical User Interface）とは，視覚的な要素を使ってユーザーとコンピュータの間で操作を行うインターフェースである．
+terminalなど，文字で表現されるCUI（Character User Interface）とは異なり，ボタンやスライダーなどを使って直感的に操作できる．
+
+始めに`Tkinter`をインストールする．
+```
+pip install pytk
+```
+ちゃんとインストール出来ているかを確認する．成功していればGUIウィンドウが表示される．
+```
+python -m tkinter
+```
+
+
 ## 画像の選択
 ユーザーが画像ファイルを選択しアプリに読み込むことで画像処理を開始できる．
 ## ボタンの作成
