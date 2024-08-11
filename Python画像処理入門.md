@@ -136,9 +136,28 @@ sharp_img.show()
 
 グレースケール画像をしきい値を基準に白黒に変換することで，輪郭抽出や文字認識などの前処理として利用される．
 
-```
+！2値化を行うときはカラー画像ではなく，グレースケール画像を使用する．
+
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/gray_bear.png" width="250">　ー＞　
+<img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/binary_bear.png" width="250">
 
 ```
+img = Image.open("./python/image_processing/cropped_bear.png")
+
+# グレースケールに変換
+gray_img = img.convert('L')
+
+# 2値化（閾値200を指定）
+threshold  = 200
+binary_img = gray_img.point(lambda x: 255 if x > threshold else 0, mode='1')
+
+gray_img.show()
+binary_img.show()
+```
+
+### ？ 閾値`threshold`を`100,150,230`に変えたときの2値画像をを出力してみよう
+
 
 ## 画像の回転・拡大・縮小
 画像を指定した角度に回転させたり，画像のサイズを変更することで拡大・縮小したりできる．
@@ -148,6 +167,7 @@ Pillowにおける画像は`rotate`もしくは`transpose`関数を使用する�
 ！使用する関数によって角度の指定方法が異なるので注意（度数法° or 弧度法rad）
 
 `rotate`関数では画像の左上を中心とし，指定した角度だけ回転させている．
+
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/rotate_system.png" width="400">
 
 <img src="https://github.com/Nanohatan/2024Summer/blob/main/python/image_processing/cropped_bear.png" width="250">　ー＞　
@@ -156,11 +176,15 @@ Pillowにおける画像は`rotate`もしくは`transpose`関数を使用する�
 ```
 img = Image.open("./cropped_bear.png")
 
+# 画像回転
 rotated_img = img.transpose(Image.Transpose.ROTATE_90)
 # rotated_img = img.rotate(90)
 
 rotated_img.show()
 ```
+### ？ 角度`270°`で回転させたときの画像を出力してみよう
+
+***
 
 # 画像処理アプリの作成
 ボタンを押すだけで3章で実装した各処理を実行できるような画像処理アプリを作成する．
@@ -182,3 +206,4 @@ GUI（グラフィカルユーザーインターフェース）は，視覚的�
 # 参考文献
 [1] ディジタル画像処理編集委員会（2020），ディジタル画像処理［改訂第二版］，公益財団法人 画像情報教育振興協会．
 
+> 
