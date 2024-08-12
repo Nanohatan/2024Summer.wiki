@@ -200,18 +200,88 @@ pip install pytk
 ```
 python -m tkinter
 ```
+ChatGPTで出したコードを参考に直していこう．
 
+```
+import tkinter as tk
+from tkinter import filedialog, messagebox
+from PIL import Image, ImageTk, ImageOps, ImageEnhance
 
-## 画像の選択
-ユーザーが画像ファイルを選択しアプリに読み込むことで画像処理を開始できる．
-## ボタンの作成
-特定の処理を実行するためのボタンを作成する．
-「色変化」「2値化」「回転」のボタンを配置する．
-## 画像処理
+class ImageProcessingApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Image Processing App")
+        self.image_path = None
+        self.original_image = None
+        self.processed_image = None
+        
+        # GUI elements
+        self.canvas = tk.Canvas(root, width=800, height=600)
+        self.canvas.pack()
+        
+        self.button_frame = tk.Frame(root)
+        self.button_frame.pack(fill=tk.X)
+        
+        self.load_button = tk.Button(self.button_frame, text="Load Image", command=self.load_image)
+        self.load_button.pack(side=tk.LEFT, padx=5, pady=5)
+        
+        self.save_button = tk.Button(self.button_frame, text="Save Image", command=self.save_image)
+        self.save_button.pack(side=tk.LEFT, padx=5, pady=5)
+        
+        self.color_button = tk.Button(self.button_frame, text="Color Change", command=self.change_color)
+        self.color_button.pack(side=tk.LEFT, padx=5, pady=5)
+        
+        self.binarize_button = tk.Button(self.button_frame, text="Binarize", command=self.binarize)
+        self.binarize_button.pack(side=tk.LEFT, padx=5, pady=5)
+        
+        self.rotate_button = tk.Button(self.button_frame, text="Rotate", command=self.rotate)
+        self.rotate_button.pack(side=tk.LEFT, padx=5, pady=5)
+ 
 
-## 画像の保存
-処理が完了した画像を保存する機能を追加する．
-ユーザーが処理後の画像を保存できるように，保存ダイアログを使用してファイル形式や保存先を指定する．
+    def load_image(self):
+        file_path = filedialog.askopenfilename()
+        if file_path:
+            self.image_path = file_path
+            self.original_image = Image.open(file_path)
+            self.processed_image = self.original_image.copy()
+            self.show_image(self.original_image)
+
+    def save_image(self):
+        # 画像保存処理を書こう
+
+    def resize_image(self, image, max_width, max_height):
+        original_width, original_height = image.size
+        aspect_ratio = original_width / original_height
+        
+        if original_width > original_height:
+            new_width = min(max_width, original_width)
+            new_height = int(new_width / aspect_ratio)
+        else:
+            new_height = min(max_height, original_height)
+            new_width = int(new_height * aspect_ratio)
+        
+        return image.resize((new_width, new_height), Image.Resampling.LANCZOS)
+
+    def show_image(self, img):
+        img = self.resize_image(img, 400, 300)
+        self.canvas.image = ImageTk.PhotoImage(img)
+        self.canvas.create_image(400, 300, image=self.canvas.image, anchor=tk.CENTER)
+        
+    def change_color(self):
+        # 色調整処理を書こう
+            
+    def binarize(self):
+        # 2値化処理を書こう
+    
+    def rotate(self):
+        # 回転処理を書こう
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = ImageProcessingApp(root)
+    root.mainloop()
+
+```
 
 # 参考文献
 [1] ディジタル画像処理編集委員会（2020），ディジタル画像処理［改訂第二版］，公益財団法人 画像情報教育振興協会．
